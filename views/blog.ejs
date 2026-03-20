@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<div class="mb-8 pt-8 text-center">
+    <h1 class="text-4xl font-serif font-bold text-gray-800 mb-2">Nuestro Blog Gastronómico</h1>
+    <p class="text-gray-500 text-lg font-light">Descubre las mejores historias sobre los productos de Castilla-La Mancha, recetas auténticas y eventos imperdibles.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
+    <% posts.forEach(post => { %>
+        <article class="bg-white rounded overflow-hidden shadow hover:shadow-xl transition-shadow duration-300 flex flex-col h-full border border-gray-100 group">
+            <div class="overflow-hidden h-64 relative">
+                <img src="<%= post.image %>" alt="<%= post.title %>" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+            </div>
+            <div class="p-8 flex-grow flex flex-col">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-dorado bg-vino px-3 py-1 shadow-sm"><%= post.category %></span>
+                    <span class="text-xs text-gray-400 font-medium uppercase tracking-wide"><%= new Date(post.created_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+                </div>
+                <h2 class="text-2xl font-serif font-bold text-gray-800 mb-4 leading-tight group-hover:text-vino transition-colors"><%= post.title %></h2>
+                <p class="text-gray-500 mb-6 flex-grow line-clamp-3 leading-relaxed font-light"><%= post.content %></p>
+                <a href="/blog/<%= post.slug %>" class="inline-flex items-center text-tierra font-serif font-bold italic hover:text-vino transition-colors mt-auto border-b border-tierra hover:border-vino pb-1 w-max" aria-label="Leer más sobre <%= post.title %>">
+                    Seguir leyendo
+                </a>
+            </div>
+        </article>
+    <% }) %>
+</div>
+
+<%- include('partials/footer') %>

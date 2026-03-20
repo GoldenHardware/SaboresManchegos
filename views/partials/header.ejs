@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog sobre los mejores productos, recetas y rutas de Castilla-La Mancha.">
+    <title><%= title %> - Sabores de Castilla-La Mancha</title>
+    <!-- Tailwind CSS (usando CDN para el demo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tierra: '#8B4513', /* Marrón tierra tostada, más sobrio */
+                        vino: '#58181F',   /* Burdeos oscuro y elegante */
+                        dorado: '#C5A059', /* Dorado envejecido/bronce, menos saturado */
+                        crema: '#FDFBF7',  /* Blanco hueso muy sutil */
+                        fondo: '#F5F5F0'   /* Gris cálido muy claro */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'] /* Tipografía serif más elegante */
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Chart.js para gráficos dinámicos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Animaciones suaves */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Accesibilidad: enfoque visible */
+        a:focus, button:focus, input:focus, textarea:focus {
+            outline: 3px solid #FFC107;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-fondo text-gray-800 font-sans flex flex-col min-h-screen selection:bg-dorado selection:text-vino">
+
+    <!-- Navbar Mejorada -->
+    <% const isHome = typeof locals.isHome !== 'undefined' && locals.isHome; %>
+    <header id="main-header" class="fixed top-0 left-0 w-full z-[60] transition-all duration-500 ease-in-out <%= isHome ? 'bg-transparent text-white' : 'bg-white/95 text-gray-800 shadow-md backdrop-blur-md border-b border-gray-100' %>">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center relative z-[70]">
+            
+            <!-- Logo -->
+            <a href="/" class="flex items-center gap-3 hover:opacity-80 transition-opacity duration-300" aria-label="Inicio Sabores de Castilla-La Mancha">
+                <img src="/images/logo.png" alt="Sabores Manchegos Logo" class="h-16 md:h-20 w-auto object-contain">
+            </a>
+            
+            <!-- Botón Menú Hamburguesa (Visible siempre) -->
+            <button id="menu-toggle" class="block focus:outline-none p-2 rounded-full transition-all duration-300 z-[80] relative <%= isHome ? 'bg-white/10 hover:bg-white/20 text-white' : 'hover:bg-gray-100 text-gray-800' %>" aria-label="Abrir menú" aria-expanded="false">
+                <svg id="menu-icon" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 16h16"></path>
+                </svg>
+                <svg id="close-icon" class="w-8 h-8 hidden text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menú Drawer Deslizante (Fuera del header para evitar problemas de stacking context) -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[90] hidden transition-opacity duration-500"></div>
+    
+    <nav id="menu-drawer" aria-label="Menú principal" class="fixed top-0 right-0 h-full w-[400px] max-w-[85vw] bg-white shadow-2xl transform translate-x-full transition-transform duration-500 cubic-bezier(0.4, 0, 0.2, 1) z-[100] flex flex-col justify-center">
+        <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-dorado to-tierra"></div>
+        
+        <ul class="flex flex-col gap-8 p-12">
+            <li class="mb-4">
+                <span class="text-xs font-sans font-bold tracking-[0.2em] text-gray-400 uppercase">Navegación</span>
+            </li>
+            <% const links = [
+                { url: '/', label: 'Inicio', name: 'Inicio' },
+                { url: '/productos', label: 'Productos', name: 'Productos Típicos' },
+                { url: '/recetas', label: 'Recetas', name: 'Recetas' },
+                { url: '/eventos', label: 'Eventos', name: 'Eventos y Rutas' },
+                { url: '/blog', label: 'Blog', name: 'Blog' },
+                { url: '/contacto', label: 'Contacto', name: 'Contacto' }
+            ]; %>
+            
+            <% links.forEach(link => { %>
+                <li>
+                    <a href="<%= link.url %>" class="block text-3xl font-serif transition-all duration-300 hover:translate-x-2 <%= title === link.name ? 'text-vino italic font-medium' : 'text-gray-800 hover:text-tierra font-light' %>">
+                        <%= link.label %>
+                    </a>
+                </li>
+            <% }) %>
+        </ul>
+        
+        <div class="mt-auto p-12 border-t border-gray-100">
+            <p class="text-sm font-serif italic text-gray-500">"El buen alimento cría entendimiento."</p>
+            <p class="text-xs text-gray-400 mt-2 font-sans tracking-wide">Sabores de Castilla-La Mancha &copy; 2026</p>
+        </div>
+    </nav>
+    
+    <!-- Espaciador para evitar que el contenido se solape con el header fijo (solo si no es Home) -->
+    <% if (!isHome) { %>
+        <div class="h-[100px]"></div>
+    <% } %>
+    
+    <script>
+        // Lógica para cambiar el estilo del header al hacer scroll (solo en Home)
+        <% if (isHome) { %>
+            const header = document.getElementById('main-header');
+            const menuBtn = document.getElementById('menu-toggle');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.remove('bg-transparent', 'text-white');
+                    header.classList.add('bg-white/95', 'text-gray-800', 'shadow-md', 'backdrop-blur-md');
+                    
+                    menuBtn.classList.remove('bg-white/10', 'text-white');
+                    menuBtn.classList.add('hover:bg-gray-100', 'text-gray-800');
+                } else {
+                    header.classList.remove('bg-white/95', 'text-gray-800', 'shadow-md', 'backdrop-blur-md');
+                    header.classList.add('bg-transparent', 'text-white');
+                    
+                    menuBtn.classList.remove('hover:bg-gray-100', 'text-gray-800');
+                    menuBtn.classList.add('bg-white/10', 'text-white');
+                }
+            });
+        <% } %>
+
+        const btn = document.getElementById('menu-toggle');
+        const drawer = document.getElementById('menu-drawer');
+        const overlay = document.getElementById('menu-overlay');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        function toggleMenu() {
+            const isClosed = drawer.classList.contains('translate-x-full');
+            
+            if (isClosed) {
+                // Abrir
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Evitar scroll
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                // Cerrar
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                document.body.style.overflow = ''; // Permitir scroll
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        btn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+    </script>
+    
+    <!-- Margen superior añadido para compensar el header fijo -->
+    <main class="flex-grow fade-in <%= isHome ? 'w-full p-0' : 'container mx-auto px-4 py-8 mt-4' %>">

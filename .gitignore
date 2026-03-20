@@ -1,0 +1,28 @@
+# Dependencias de Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+
+# Variables de entorno
+.env
+.env.local
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log
+
+# Entornos de desarrollo
+.vscode/
+.idea/
+
+# IMPORTANTE: SQLite
+# Normalmente NO se sube la base de datos a GitHub por seguridad y para no sobreescribir datos en producción.
+# Sin embargo, como esto es un proyecto demo/escaparate y necesitas los datos iniciales, 
+# dejaremos que se suba la carpeta data/ y su contenido por ahora.
+# Si fuera un entorno de producción real, descomentarías la siguiente línea:
+# data/*.sqlite

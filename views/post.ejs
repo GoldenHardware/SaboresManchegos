@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+
+<article class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden my-8">
+    <div class="relative h-64 md:h-96">
+        <img src="<%= post.image %>" alt="Imagen representativa de <%= post.title %>" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+        <div class="absolute bottom-0 left-0 p-8 text-white">
+            <span class="text-sm font-bold uppercase tracking-wider text-dorado bg-vino px-3 py-1 rounded shadow-md mb-4 inline-block"><%= post.category %></span>
+            <h1 class="text-3xl md:text-5xl font-serif font-bold mb-2 leading-tight drop-shadow-lg"><%= post.title %></h1>
+            <p class="text-sm opacity-90 font-medium flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Publicado el <%= new Date(post.created_at).toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %>
+            </p>
+        </div>
+    </div>
+    
+    <div class="p-8 md:p-12">
+        <div class="prose prose-lg prose-amber max-w-none text-gray-700 leading-loose">
+            <p class="text-xl italic font-serif text-gray-600 mb-8 border-l-4 border-dorado pl-4"><%= post.content %></p>
+            
+            <!-- Simulamos más contenido para el post individual -->
+            <p class="mb-6">Castilla-La Mancha no es solo una tierra de paisajes infinitos, también es el epicentro de sabores únicos que han traspasado fronteras. Ya sea a través del inconfundible queso manchego, el valioso azafrán, o el vino de sus reconocidas denominaciones de origen, cada bocado cuenta una historia de tradición y pasión.</p>
+            
+            <h2 class="text-2xl font-serif font-bold text-tierra mt-10 mb-4">El Valor de lo Tradicional</h2>
+            <p class="mb-6">La calidad de estos productos reside en el respeto por los procesos artesanales y el entorno natural. Los productores locales han sabido adaptar las técnicas ancestrales a los estándares de calidad modernos sin perder su esencia. Visitar una quesería, caminar entre viñedos o asistir a la monda de la rosa del azafrán son experiencias que conectan directamente con la identidad de la región.</p>
+            
+            <h2 class="text-2xl font-serif font-bold text-tierra mt-10 mb-4">Por qué es Importante para el Turismo</h2>
+            <p class="mb-6">El turismo gastronómico se ha convertido en un motor clave. Los visitantes no solo buscan conocer la cultura a través de sus monumentos, sino que desean saborearla. Esta tendencia ayuda a preservar las recetas tradicionales, fomentar la economía local y dar a conocer la riqueza culinaria de España al mundo entero.</p>
+            
+            <div class="bg-crema p-6 rounded-lg border border-dorado mt-8 flex items-start gap-4 shadow-inner">
+                <svg class="w-8 h-8 text-vino flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <div>
+                    <h3 class="font-bold text-lg text-vino mb-1">Nota de la Autora</h3>
+                    <p class="text-sm text-gray-600">Este artículo es un acercamiento a la cultura gastronómica manchega. Te invitamos a seguir descubriendo nuestras recetas y productos en el blog y a planificar tu próxima visita a Castilla-La Mancha.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-12 pt-8 border-t border-gray-200 flex justify-between items-center">
+            <a href="/blog" class="inline-flex items-center text-tierra font-bold hover:text-vino transition-colors">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Volver al Blog
+            </a>
+            
+            <div class="flex gap-4 items-center">
+                <span class="text-gray-500 font-medium text-sm">Compartir:</span>
+                <button aria-label="Compartir en Facebook" class="text-gray-400 hover:text-blue-600 transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>
+                </button>
+                <button aria-label="Compartir en Twitter" class="text-gray-400 hover:text-blue-400 transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</article>
+
+<%- include('partials/footer') %>

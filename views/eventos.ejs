@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<div class="mb-12 text-center pt-8">
+    <h1 class="text-4xl md:text-5xl font-serif font-bold text-gray-800 mb-4">Eventos y Rutas</h1>
+    <p class="text-gray-500 text-lg max-w-2xl mx-auto font-light leading-relaxed">Sumérgete en la cultura manchega a través de nuestras rutas gastronómicas y eventos destacados.</p>
+</div>
+
+<div class="space-y-12 mb-16">
+    <!-- Evento 1 -->
+    <section class="bg-white rounded shadow-lg overflow-hidden border-l-4 border-dorado hover:shadow-xl transition-shadow group">
+        <div class="flex flex-col md:flex-row h-full">
+            <div class="md:w-2/5 h-64 md:h-auto relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=600&q=80" alt="Viñedos al atardecer" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+            </div>
+            <div class="p-8 md:w-3/5 flex flex-col justify-center">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-vino text-white text-[10px] font-bold uppercase px-3 py-1 tracking-widest shadow-sm">Ruta Permanente</span>
+                    <span class="text-gray-400 font-medium text-xs flex items-center uppercase tracking-wide"><svg class="w-4 h-4 mr-1 text-dorado" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg> Valdepeñas, Ciudad Real</span>
+                </div>
+                <h2 class="text-3xl font-serif font-bold text-gray-800 mb-4 group-hover:text-vino transition-colors">Ruta del Vino por Valdepeñas</h2>
+                <p class="text-gray-500 mb-8 leading-relaxed font-light">Adéntrate en la cuna de los vinos de Castilla-La Mancha. La ruta de Valdepeñas ofrece visitas a bodegas centenarias, catas maridadas con productos locales y paisajes de viñedos que se pierden en el horizonte. Una experiencia de turismo rural inolvidable.</p>
+                <div class="mt-auto">
+                    <a href="/blog/ruta-vino-valdepenas" class="inline-block bg-dorado text-vino font-serif font-bold py-3 px-8 rounded hover:bg-white hover:text-tierra border border-dorado transition-all shadow-md transform hover:-translate-y-1">Más Información</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evento 2 -->
+    <section class="bg-white rounded shadow-lg overflow-hidden border-l-4 border-vino hover:shadow-xl transition-shadow group">
+        <div class="flex flex-col md:flex-row-reverse h-full">
+            <div class="md:w-2/5 h-64 md:h-auto relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="Feria gastronómica" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+            </div>
+            <div class="p-8 md:w-3/5 flex flex-col justify-center">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-tierra text-white text-[10px] font-bold uppercase px-3 py-1 tracking-widest shadow-sm">Próximo Evento</span>
+                    <span class="text-gray-400 font-medium text-xs flex items-center uppercase tracking-wide"><svg class="w-4 h-4 mr-1 text-dorado" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> Octubre 2024</span>
+                </div>
+                <h2 class="text-3xl font-serif font-bold text-gray-800 mb-4 group-hover:text-tierra transition-colors">Festival de la Gastronomía Manchega</h2>
+                <p class="text-gray-500 mb-8 leading-relaxed font-light">Este año, el Festival de la Gastronomía Manchega reúne a los mejores chefs y productores locales en un evento de tres días. Demostraciones en vivo, degustaciones de migas, gachas y vinos premiados. Revisa el programa y no te quedes sin tu entrada.</p>
+                <div class="mt-auto">
+                    <a href="/blog/festival-gastronomia-2024" class="inline-block bg-tierra text-white font-serif font-bold py-3 px-8 rounded hover:bg-vino border border-tierra hover:border-vino transition-all shadow-md transform hover:-translate-y-1">Ver Detalles</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<%- include('partials/footer') %>

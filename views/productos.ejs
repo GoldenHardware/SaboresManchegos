@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<div class="mb-12 text-center pt-8">
+    <h1 class="text-4xl md:text-6xl font-serif font-bold text-vino mb-6 drop-shadow-sm">Productos Típicos</h1>
+    <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">Descubre los ingredientes que hacen de la gastronomía manchega una experiencia única y reconocida mundialmente.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+    <!-- Queso Manchego -->
+    <div class="bg-white rounded shadow-xl overflow-hidden flex flex-col md:flex-row items-center border border-gray-100 group hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
+        <div class="md:w-1/2 h-72 md:h-full w-full relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=600&q=80" alt="Queso Manchego" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute top-4 left-4 bg-dorado text-white text-xs font-bold uppercase tracking-widest px-4 py-1.5 shadow-lg">D.O. Protegida</div>
+        </div>
+        <div class="p-8 md:p-10 md:w-1/2 flex flex-col justify-center h-full bg-white">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-800 mb-4 group-hover:text-vino transition-colors">Queso Manchego</h2>
+            <p class="text-gray-600 mb-8 leading-relaxed text-lg font-light">Elaborado exclusivamente con leche de oveja de raza manchega. Su sabor intenso, su corteza dura y su textura firme lo convierten en el rey de nuestros aperitivos. Perfecto para acompañar con un buen vino tinto de la región.</p>
+            <a href="/blog/secreto-queso-manchego" class="inline-flex w-max items-center text-tierra hover:text-vino font-serif font-bold italic border-b border-tierra hover:border-vino transition-colors pb-1">Conocer más</a>
+        </div>
+    </div>
+
+    <!-- Azafrán -->
+    <div class="bg-white rounded shadow-xl overflow-hidden flex flex-col md:flex-row items-center border border-gray-100 group hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
+        <div class="md:w-1/2 h-72 md:h-full w-full relative overflow-hidden bg-gray-200">
+            <!-- Usar otra imagen de Unsplash para evitar bloqueos -->
+            <img src="/images/azafran.jpg" alt="Azafrán de La Mancha" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute top-4 left-4 bg-dorado text-white text-xs font-bold uppercase tracking-widest px-4 py-1.5 shadow-lg">D.O. Protegida</div>
+        </div>
+        <div class="p-8 md:p-10 md:w-1/2 flex flex-col justify-center h-full bg-white">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-800 mb-4 group-hover:text-vino transition-colors">Azafrán de La Mancha</h2>
+            <p class="text-gray-600 mb-8 leading-relaxed text-lg font-light">El oro rojo. Sus estigmas aportan un color, sabor y aroma inconfundibles a cualquier plato. Su recolección y monda sigue siendo un proceso puramente artesanal y delicado, lo que le otorga su gran valor.</p>
+            <a href="/blog/azafran-oro-rojo" class="inline-flex w-max items-center text-tierra hover:text-vino font-serif font-bold italic border-b border-tierra hover:border-vino transition-colors pb-1">Descubrir Azafrán</a>
+        </div>
+    </div>
+</div>
+
+<div class="mt-20 bg-gradient-to-br from-vino to-gray-900 text-white p-12 md:p-16 rounded shadow-2xl text-center relative overflow-hidden">
+    <div class="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 bg-dorado rounded-full opacity-10 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-64 h-64 bg-tierra rounded-full opacity-20 blur-3xl"></div>
+    <div class="relative z-10">
+        <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6 text-dorado drop-shadow-md">Vinos de Excelencia</h2>
+        <p class="text-xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed font-light">Castilla-La Mancha es el mayor viñedo del mundo. Nuestras bodegas combinan tradición e innovación para ofrecer vinos premiados internacionalmente que maridan a la perfección con nuestra gastronomía.</p>
+        <a href="/eventos" class="inline-block bg-dorado text-vino font-serif font-bold py-4 px-10 rounded hover:bg-white hover:text-tierra transition-all shadow-xl transform hover:scale-105 tracking-wide">Ver Rutas del Vino</a>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
